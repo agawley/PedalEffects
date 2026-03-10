@@ -1,8 +1,8 @@
 # Project Name
-TARGET = cloud_reverb
+TARGET = pedal_effects
 
 # Sources
-CPP_SOURCES = cloud_reverb.cpp hothouse.cpp
+CPP_SOURCES = pedal_effects.cpp hothouse.cpp
 C_INCLUDES = -Idsp
 
 # Library Locations

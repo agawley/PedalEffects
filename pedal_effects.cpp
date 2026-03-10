@@ -1,4 +1,4 @@
-// CloudReverb for Hothouse DIY DSP Platform
+// PedalEffects for Hothouse DIY DSP Platform
 // Copyright (C) 2024 Your Name <your@email>
 //
 // This program is free software: you can redistribute it and/or modify
