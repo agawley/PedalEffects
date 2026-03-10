@@ -3,7 +3,7 @@ TARGET = pedal_effects
 
 # Sources
 CPP_SOURCES = pedal_effects.cpp hothouse.cpp
-C_INCLUDES = -Idsp
+C_INCLUDES = -Ieurorack
 
 # Library Locations
 LIBDAISY_DIR = libDaisy
