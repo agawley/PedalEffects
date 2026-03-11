@@ -36,13 +36,17 @@ Parameter p_time, p_damping, p_diffusion, p_amount, p_input_gain;
 
 Led led_bypass;
 bool bypass = true;
+bool effect_tail = false;
 
 void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out,
                    size_t size) {
   hw.ProcessAllControls();
 
-  bypass ^= hw.switches[Hothouse::FOOTSWITCH_2].RisingEdge();
-
+  if (hw.switches[Hothouse::FOOTSWITCH_2].RisingEdge()) {
+    bypass = !bypass;
+    if (bypass)
+      effect_tail = true;
+  }
   // Update reverb parameters from knobs
   reverb.set_time(p_time.Process());
   reverb.set_lp(p_damping.Process());
@@ -50,24 +54,37 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out,
   reverb.set_amount(p_amount.Process());
   reverb.set_input_gain(p_input_gain.Process());
 
-  // Pack mono input into stereo FloatFrames
   clouds::FloatFrame frames[32];
-  for (size_t i = 0; i < size; i++) {
-    float dry = in[0][i];
-    if (bypass) {
-      out[0][i] = out[1][i] = dry;
-      frames[i].l = frames[i].r = 0.0f;
-    } else {
-      frames[i].l = frames[i].r = dry;
-    }
-  }
 
   if (!bypass) {
+    // Effect active — feed input into reverb
+    for (size_t i = 0; i < size; i++)
+      frames[i].l = frames[i].r = in[0][i];
     reverb.Process(frames, size);
     for (size_t i = 0; i < size; i++) {
       out[0][i] = frames[i].l;
       out[1][i] = frames[i].r;
     }
+  } else if (effect_tail) {
+    // Tail mode — no new input, let reverb ring out mixed with dry
+    for (size_t i = 0; i < size; i++)
+      frames[i].l = frames[i].r = 0.0f;
+    reverb.Process(frames, size);
+    float peak = 0.0f;
+    for (size_t i = 0; i < size; i++) {
+      float abs_l = frames[i].l > 0.0f ? frames[i].l : -frames[i].l;
+      float abs_r = frames[i].r > 0.0f ? frames[i].r : -frames[i].r;
+      if (abs_l > peak) peak = abs_l;
+      if (abs_r > peak) peak = abs_r;
+      out[0][i] = in[0][i] + frames[i].l;
+      out[1][i] = in[0][i] + frames[i].r;
+    }
+    if (peak < 1e-5f)
+      effect_tail = false;
+  } else {
+    // Fully bypassed — dry pass through
+    for (size_t i = 0; i < size; i++)
+      out[0][i] = out[1][i] = in[0][i];
   }
 }
 
