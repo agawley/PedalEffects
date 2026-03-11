@@ -1,21 +1,9 @@
-// PedalEffects for Hothouse DIY DSP Platform
-// Copyright (C) 2024 Your Name <your@email>
+// PedalEffects - Stereo plate reverb for the Hothouse DIY DSP Platform
+// Copyright (c) 2026 Alex Gawley
 //
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
+// Clouds-based Dattorro topology. DSP engine from pichenettes/eurorack.
 //
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program.  If not, see <https://www.gnu.org/licenses/>.
-//
-// Clouds-based plate reverb using Mutable Instruments' Dattorro topology.
-// DSP engine from pichenettes/eurorack (MIT license).
+// MIT License - see LICENSE file for details.
 
 #include "daisysp.h"
 #include "hothouse.h"
