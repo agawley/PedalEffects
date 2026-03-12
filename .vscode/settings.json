@@ -1,0 +1,9 @@
+{
+  "editor.formatOnSave": true,
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.arguments": [
+    "--query-driver=/Library/DaisyToolchain/0.2.0/arm/bin/arm-none-eabi-*"
+  ],
+  "cmake.configureOnOpen": false,
+  "cSpell.words": ["daisysp"]
+}
