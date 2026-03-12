@@ -221,8 +221,9 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out,
   // --- Process audio ---
   if (!bypass) {
     for (size_t i = 0; i < size; i++) {
-      float l = in[0][i];
-      float r = in[1][i];
+      // Abbey road filter on the send into effects
+      float l = abbey_lpf_l.Process(abbey_hpf_l.Process(in[0][i]));
+      float r = abbey_lpf_r.Process(abbey_hpf_r.Process(in[1][i]));
 
       // --- Delay ---
       if (delay_active) {
@@ -259,10 +260,10 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out,
       }
     }
 
-    // --- Output stage: Abbey Road filter + soft clip ---
+    // --- Output stage: Soft clip ---
     for (size_t i = 0; i < size; i++) {
-      out[0][i] = SoftClip(abbey_lpf_l.Process(abbey_hpf_l.Process(out[0][i])));
-      out[1][i] = SoftClip(abbey_lpf_r.Process(abbey_hpf_r.Process(out[1][i])));
+      out[0][i] = SoftClip(out[0][i]);
+      out[1][i] = SoftClip(out[1][i]);
     }
   } else if (effect_tail) {
     // --- Tail ring-out: feed zeros through delay & reverb, mix with dry ---
@@ -304,10 +305,10 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out,
       if (abs_r > peak) peak = abs_r;
     }
 
-    // --- Output stage: Abbey Road filter + soft clip (on tails too) ---
+    // --- Output stage: Soft clip (on tails too) ---
     for (size_t i = 0; i < size; i++) {
-      out[0][i] = SoftClip(abbey_lpf_l.Process(abbey_hpf_l.Process(out[0][i])));
-      out[1][i] = SoftClip(abbey_lpf_r.Process(abbey_hpf_r.Process(out[1][i])));
+      out[0][i] = SoftClip(out[0][i]);
+      out[1][i] = SoftClip(out[1][i]);
     }
 
     if (peak < 1e-5f)
@@ -341,7 +342,7 @@ int main() {
   reverb_l.Init(reverb_buffer_l);
   reverb_r.Init(reverb_buffer_r);
 
-  // Abbey Road output filters
+  // Abbey Road send filters
   abbey_hpf_l.Init(); abbey_hpf_r.Init();
   abbey_lpf_l.Init(); abbey_lpf_r.Init();
   abbey_hpf_l.SetFilterMode(daisysp::OnePole::FILTER_MODE_HIGH_PASS);
