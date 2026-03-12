@@ -1,0 +1,36 @@
+{
+    "configurations": [
+        {
+            "name": "Daisy",
+            "includePath": [
+                "${workspaceFolder}",
+                "${workspaceFolder}/eurorack",
+                "${workspaceFolder}/libDaisy/src",
+                "${workspaceFolder}/libDaisy/src/**",
+                "${workspaceFolder}/libDaisy/Drivers/CMSIS_5/CMSIS/Core/Include",
+                "${workspaceFolder}/libDaisy/Drivers/CMSIS-Device/ST/STM32H7xx/Include",
+                "${workspaceFolder}/libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc",
+                "${workspaceFolder}/libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy",
+                "${workspaceFolder}/libDaisy/Middlewares/ST/STM32_USB_Device_Library/Core/Inc",
+                "${workspaceFolder}/libDaisy/Middlewares/Patched/ST/STM32_USB_Device_Library/Class/CDC/Inc",
+                "${workspaceFolder}/libDaisy/Middlewares/ST/STM32_USB_Host_Library/Core/Inc",
+                "${workspaceFolder}/libDaisy/Middlewares/ST/STM32_USB_Host_Library/Class/MSC/Inc",
+                "${workspaceFolder}/libDaisy/Middlewares/ST/STM32_USB_Host_Library/Class/MIDI/Inc",
+                "${workspaceFolder}/libDaisy/Middlewares/Third_Party/FatFs/src",
+                "${workspaceFolder}/DaisySP/Source/**"
+            ],
+            "defines": [
+                "STM32H750xx",
+                "STM32H750IB",
+                "USE_HAL_DRIVER",
+                "CORE_CM7",
+                "__FPU_PRESENT=1"
+            ],
+            "compilerPath": "/Library/DaisyToolchain/0.2.0/arm/bin/arm-none-eabi-gcc",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-arm"
+        }
+    ],
+    "version": 4
+}
